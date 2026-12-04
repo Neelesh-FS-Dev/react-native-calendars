@@ -106,7 +106,8 @@ const CalendarList = (props: CalendarListProps & ContextProp, ref: any) => {
     onHeaderLayout,
     accessibilityElementsHidden,
     importantForAccessibility,
-    flingSpeedLimit
+    flingSpeedLimit,
+    maintainVisibleContentPosition
   } = props;
 
   const calendarProps = extractCalendarProps(props);
@@ -320,6 +321,7 @@ const CalendarList = (props: CalendarListProps & ContextProp, ref: any) => {
       <FlatList
         ref={list}
         {...extraFlatListProps}
+        maintainVisibleContentPosition={maintainVisibleContentPosition}
         windowSize={shouldFixRTL ? pastScrollRange + futureScrollRange + 1 : undefined}
         style={listStyle}
         showsVerticalScrollIndicator={showScrollIndicator}
